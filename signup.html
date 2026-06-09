@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LULU</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="images/icon5.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Margarine&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <div class="container">
+        <h1 style="display: inline-block; font-family: 'Inter:ital'; text-shadow: 2px 2px 5px rgba(0,0,0,0.3);">LULU.</h1>
+        <h2 class="text-center">Sign up</h2>
+        <div class="row">
+            <div class="col">
+                 <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter Name" onkeyup="getName()">
+                    <span style="display: none;" id="nameError" >Name is Required</span>
+                    <span style="display: none;" id="nameLengthError">Name must contain atleast 3 char</span>
+                </div>
+                 <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="name@example.com">
+                    <span style="display:none" id="emailError">Email is required</span>
+                    <span style="display:none" id="emailPatternError">Enter a valid email address</span>
+                </div>
+                 <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="********" />
+                    <span style="display: none;" id="passwordError">Password is required</span>
+                    <input type="button" value="show" onclick="showPassword()" id="passwordBtn" />
+                    <span style="display: none;" id="passwordPatternError">Password at leat one lowercase, and one uppercase, one numeric digit, and one special character.</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmpassword" placeholder="********">
+                    <span style="display: none;" id="confirmPasswordError">Confirm password is required</span>
+                    <span style="display: none;" id="confirmPasswordPatternError">Confirm password must match the password</span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-control" id="address" rows="3" placeholder="address"></textarea>
+                    <span style="display: none;" id="addressError">Address is required</span>
+                    <span style="display: none;" id="addressPatternError">Address must be contain min 10 and max 255 characters</span>
+                </div>
+                <div class="mb-3">
+                    <select class="form-select" aria-label="Default select example" id="country" onchange="getCountryValue()">
+                        <option value="">select country</option>
+                        <option value="ind">IND</option>
+                        <option value="uk">UK</option>
+                        <option value="uae">UAE</option>
+                        <option value="aus">AUS</option>
+                    </select>
+                    <span style="display: none;" id="countryError">Country is required</span>
+                </div>
+                <!-- <div class="mb-3">
+                    <label style="display:none" class="form-label">Permanent Address</label>
+                    <textarea style="display:none" class="form-control" id="permanentaddress" rows="3" placeholder="permanent address"></textarea>
+                </div> -->
+                <div class="mb-3">
+                    <img src="default.jpg" alt="flag" id="countryFlag" />
+                </div>
+                <div class="mb-3">
+                    <button type="button" class="btn btn-primary" onclick="signupFormValidation()">Sign up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+    //onchange
+    //onkeyup
+    function getCountryValue() {
+        var country = document.getElementById("country").value;
+        console.log("----------country----",country);
+        if(country == "ind"){
+            document.getElementById("countryFlag").src = "ind.png"; 
+        } else if(country == "uk"){
+            document.getElementById("countryFlag").src = "uk.png"; 
+        }else if(country == "uae"){
+            document.getElementById("countryFlag").src = "uae.png"; 
+        }else if(country == "aus"){
+            document.getElementById("countryFlag").src = "aus.png"; 
+        }else{
+            document.getElementById("countryFlag").src = "default.jpg";
+        }
+
+    }
+    function getName(){ 
+        var name = document.getElementById("name").value;
+        if(name == ""){
+            document.getElementById("nameError").style = "display:inline;color:red"; 
+            document.getElementById("nameError").style = "display: none";
+    }else{
+        //Length validation
+        var nameLength = name.length;
+        if(nameLength < 3){
+            document.getElementById("nameLengthError").style = "display:inline; color:red";
+        }else{
+             document.getElementById("nameLengthError").style = "display:none";
+        }
+        document.getElementById("nameError").style = "display: none"; 
+    }
+
+    }
+    // function getCountryValue(){
+    //     console.log("-----------------",document.getElementById("country").value);
+    //     var country = document.getElementById("country").value;
+    //     if(country !='ind'){
+    //         document.getElementById("permanentaddress").style = "display:inline";
+    //     }else{
+    //         document.getElementById("permanentaddress").style = "display:none"; 
+    //     }
+    // }
+    function showPassword(){
+        var passwordType = document.getElementById("password").type;
+        if(passwordType == "password"){ 
+            document.getElementById("password").type = "text";
+            document.getElementById("passwordBtn").value = "Hide";
+        }else{
+            document.getElementById("password").type = "password";
+            document.getElementById("passwordBtn").value = "Show";
+        }
+        
+    }
+    function signupFormValidation(){
+        var emailPattern = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+        var passwordPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
+        var name = document.getElementById("name").value.trim(); 
+           if(name){
+                localStorage.setItem("nameVal",name)//to set a value
+                window.location.href = "home.html";
+        }
+        var email = document.getElementById("email").value.trim(); 
+        var password = document.getElementById("password").value.trim(); 
+        var confirmpassword = document.getElementById("confirmpassword").value.trim(); 
+        var address = document.getElementById("address").value.trim(); 
+        var country = document.getElementById("country").value.trim();
+
+    // Name validation
+    if(name == ""){
+        document.getElementById("nameError").style = "display:inline;color:red"; 
+    }else{
+        //Length validation
+        var nameLength = name.length;
+        if(nameLength < 3){
+            document.getElementById("nameLengthError").style = "display:inline; color:red";
+        }else{
+             document.getElementById("nameLengthError").style = "display:none";
+        }
+        document.getElementById("nameError").style = "display: none"; 
+    } 
+
+    //Email Validation using regrex
+    if(email == ""){
+        document.getElementById("emailError").style="display:inline; color:red"; 
+    }else{
+        //Regrex validation
+        if(emailPattern.test(email) == true){
+            document.getElementById("emailPatternError").style="display:none";
+        }else{
+            document.getElementById("emailPatternError").style="display:inline; color:red";
+        }
+        document.getElementById("emailError").style="display:none";
+    }
+
+    //Passwordn validation
+    if(password == ""){
+        document.getElementById("passwordError").style="display:inline; color: red";
+    }else{
+        //Regrex validation
+        if(passwordPattern.test(password) == true){
+            document.getElementById("passwordPatternError").style="display:none";
+        }else{
+            document.getElementById("passwordPatternError").style="display:inline; color:red";
+        }
+        document.getElementById("passwordError").style="display:none";
+    }
+
+    //Confirmpassword validation
+    if(confirmpassword == ""){
+        document.getElementById("confirmPasswordError").style="display:inline; color:red";
+    }else{
+        //check whether password and confirmpassword are equal
+        if(confirmpassword != password){
+            document.getElementById("confirmPasswordPatternError").style="display:inline; color:red";
+        }else{
+            document.getElementById("confirmPasswordPatternError").style="display:none";
+        }
+        document.getElementById("confirmPasswordError").style="display:none";
+
+    }
+    //Address validation
+    if(address == ""){
+        document.getElementById("addressError").style="display:inline; color:red";
+    }else{
+        //Length Validation
+        var addressLength = address.length;
+        if(addressLength < 10 || addressLength >= 255){ 
+            document.getElementById("addressPatternError").style="display:inline; color:red";
+        }else{
+            document.getElementById("addressPatternError").style="display:none";
+        }
+        document.getElementById("addressError").style="display:none";
+    }
+    //Country validation
+    if(country == ""){
+        document.getElementById("countryError").style="display:inline; color:red";
+    }else{
+        document.getElementById("countryError").style="display:none";
+    }
+
+    }
+</script>
+

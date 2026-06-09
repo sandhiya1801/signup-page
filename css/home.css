@@ -1,0 +1,82 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    font-family: 'Poppins';
+}
+#home{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    font-family: 'Poppins';
+    overflow-x: hidden;
+}
+#home .container .items .img-fluid{
+    object-fit: contain;
+    width: 65vh;
+    height: 60vh;
+    display: block;
+    margin-bottom: 15px;
+    display: inline-block;
+    border-radius: 10px;
+    
+}
+#home .container .prize{
+    background: #e8ceb2;
+    padding: 8px 23px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    margin-left: 75px;
+}
+#home .container .items .strike{
+    text-decoration: line-through;
+    color: gray;
+}
+
+#home .container h2{
+    font-size: 2.3rem;
+    color: rgb(28 48 67);
+}
+#home .container h3{
+    font-size: 1.2rem;
+}
+#home .container .items h1{
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: currentColor;
+}
+#home .container div a{
+    text-decoration: none;
+    color: black;
+    font-size: 1.03rem;
+    background: #244564;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 13px;
+}
+#home .container .cbtn{
+    margin-top: 10px;
+}
+#home .container .order{
+    background-color: #ffffff;
+    box-shadow: 0px 0px 7px gainsboro;
+    border-radius: 20px;
+    padding: 30px 40px;
+    font-family: "Poppins", sans-serif;
+    height: 95vh;
+    margin: 0px 30vh;
+
+}
+@media screen and (min-width: 320px) and (max-width: 768px){
+    #home .container .order{
+        height: 82vh;
+        margin: 0px 2vh;
+    }
+    #home .container h2{
+        font-size: 1.2rem;
+    }
+    
+}
+
+
